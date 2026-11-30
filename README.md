@@ -1,5 +1,4 @@
-# Syrian Herbal Medicine Safety & Digital Health Survey: Reproducibility Pipeline (v2.1)
-
+# Syrian Herbal Medicine Safety & Digital Health Survey: Reproducibility Pipeline (v2.1.0) — Archived as v3 on Zenodo. Superseded by v4.0.0; see Release Notes v4.
 ## Overview
 This repository contains the complete reproducible analytical pipeline, anonymized dataset (N=287), bilingual questionnaire, codebook, statistical analysis plan, and supplementary appendices for the study:
 "Exploratory Survey of Herbal Medicine Use and Safety Awareness among Digitally Connected Syrian Adults: Implications for Arabic Digital Health Resources" (Submitted to PLOS ONE, Revision R1).
