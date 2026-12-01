@@ -1,0 +1,85 @@
+---
+geometry: margin=2.2cm
+fontsize: 11pt
+---
+
+# Statistical Analysis Plan (SAP v2.2)
+
+### Statistical Analysis Pipeline & Analytical Protocol (Post-hoc Specification — Post-Review R1 Revision)
+
+| | |
+|---|---|
+| **Study Title** | Medicinal plant use, safety perceptions, and self-reported awareness of herb–drug interactions among Arabic-speaking adults recruited through Syrian online networks: an exploratory cross-sectional survey |
+| **Target Journal** | PLOS ONE (Manuscript Revision R1) |
+| **Document Version** | v2.2.0 (Post-Peer-Review Specification) |
+| **Ethical Approval** | The Biomedical Ethics Committee of the Syrian Herbs & Alternative Medicine Association (SHAMNA), Syria (Approval No. SHAMNA-26-04; 10 April 2026) |
+| **Primary Analytical Dataset** | Anonymized Dataset N 287.csv (N = 287 eligible adults) |
+
+## 1. Administrative & Study Background
+
+This Statistical Analysis Plan (SAP v2.2) documents the quantitative methodologies, decision rules, statistical tests, and reproducible software environment used to analyse the primary survey dataset (N = 287). This post-review version documents the analytical procedures and reporting specifications used in the R1 revision, with the aim of maintaining consistency among the analysis scripts, tabulated outputs, supplementary materials, and manuscript text.
+
+## 2. Exploratory Associations and Testable Objectives
+
+- **Exploratory Objective 1 (Herb–Drug Interaction Awareness):** Healthcare background (Q5) is associated with self-reported awareness of herb–drug interaction risks (Q12); the test was two-sided and no direction was assumed for inference. This association was examined using a 2 × 2 contingency table, Yates' continuity correction, Fisher's exact test, and odds ratio (OR) calculation.
+
+- **Exploratory Objective 2 ('Natural = Safe' Belief):** Educational attainment level (Q4) is associated with the perception that natural products are inherently completely safe without risk of harm (Q13). This association was examined using a 4 × 5 contingency table, Pearson's chi-square test, and Monte Carlo exact p-value simulation.
+
+- **Exploratory Objective 3 (Unconsulted Herbal Usage Frequency):** Healthcare background (Q5) is associated with the frequency of self-administered herbal medicine use without professional medical or pharmacological consultation (Q22). This association was examined using a 2 × 5 contingency table, with Cramér's V as the effect-size measure.
+
+- **Exploratory Objective 4 (Digital Health App Adoption Interest):** Healthcare background (Q5) is associated with public willingness to adopt a free Arabic-language mobile application providing verified medicinal-plant information (Q29). This association was examined using a 2 × 4 contingency table and Monte Carlo exact p-value simulation.
+
+**Note:** Given the cross-sectional, non-probability design, all examined associations are interpreted as associational; no causal interpretation is intended or tested.
+
+## 3. Sample Specification & Data Cleaning Protocol
+
+The raw data collection yielded N = 300 total survey entries. Eligibility was defined before data collection as age 18 years or older. However, a Google Forms configuration error allowed 13 under-18 submissions. After data collection had closed, the ethics committee was notified and advised the research team to exclude these records. The 13 records were excluded before analysis, leaving 287 eligible adult participants.
+
+All closed-ended items required a response, with two exceptions: Q18 (optional, multiple-response; instruction-based routing via Q17 — the 'Yes' option read "go to Question 18", but display was not technically enforced, so Q18 was answered by 171 respondents: 95 of the 97 Q17-Yes respondents and 76 Q17-No respondents; analyses of Q18 are restricted to Q17-Yes) and Q30 (optional free text; 134 non-empty responses, descriptively summarized in S4 Appendix). Consequently, all mandatory closed-ended analytical items had complete responses across the 287 analytical observations. Optional items (Q18 and Q30) are handled using their respective response denominators.
+
+## 4. Inferential Statistical Testing Pipeline
+
+| Objective / Test | Variables | Table Dim. | Primary Test Method | Effect Size / Metrics |
+|---|---|---|---|---|
+| Test 1: Interaction Awareness | Q5 (Healthcare) × Q12 (Awareness) | 2 × 2 | Yates' chi-square (χ² = 6.17, p = 0.013) and Fisher's exact test (p = 0.010) | OR = 2.14 (95% CI: 1.20–3.80), Cramér's V = 0.155 |
+| Test 2: Natural = Safe Belief | Q4 (Education) × Q13 (Belief) | 4 × 5 | Pearson's chi-square (χ² = 16.73, p = 0.160) and Monte Carlo p = 0.158 | Cramér's V = 0.139 (sparse expected cells < 5) |
+| Test 3: Unconsulted Use | Q5 (Healthcare) × Q22 (Frequency) | 2 × 5 | Pearson's chi-square (χ² = 4.07, p = 0.396) and Monte Carlo p = 0.398 | Cramér's V = 0.119 |
+| Test 4: App Willingness | Q5 (Healthcare) × Q29 (Willingness) | 2 × 4 | Pearson's chi-square (χ² = 3.32, p = 0.344) and Monte Carlo p = 0.357 | Cramér's V = 0.108 |
+
+**Monte Carlo note:** Primary Monte Carlo exact p-values were computed from 200,000 simulated tables (Patefield's algorithm via `scipy.stats.random_table`, fixed seed 7). The earlier 10,000-simulation values (0.158, 0.392, 0.355; seed 20260415) are retained in S2 Appendix as a robustness sensitivity; all statistical decisions are identical under both simulation budgets.
+
+**Clarification of the multiplicity-adjustment family:** Section 2 lists four exploratory objectives (Tests 1–4). The Holm-adjusted family comprises eight comparisons: these four objectives (one p-value per comparison: Fisher's exact test for Test 1 and Monte Carlo p-values for Tests 2–4), and four additional exploratory dichotomous comparisons by healthcare-related background (Q5): Q21 (liver or kidney damage considered possible or definite), Q13 (disagree or strongly disagree), Q26 (any reported awareness of dependence associated with certain herbs, i.e., any of the first three response options versus "No, I have never heard about this before"), and Q29 ("Yes, definitely"), as presented in Fig 2 and Table 8. These four additional comparisons were added in the R1 revision and were not among the four objectives listed in Section 2. They were included so that a single family-wise adjustment would cover the eight inferential comparisons reported in the revised analysis.
+
+Holm-adjusted p-values were calculated across this eight-comparison family. The corresponding single-step Bonferroni reference threshold is 0.05/8 = 0.00625. The smallest Holm-adjusted p-value was 0.069, observed for both Test 1 (Q5 × Q12; Fisher's exact test) and the additional Q21 comparison.
+
+**Figure 2 and Table 8:** Figure 2 displays five comparisons: the Test 1 association (Q5 × Q12), which is also included among the four objectives in Section 2, and the four additional exploratory dichotomous comparisons described above. The remaining three objectives (Tests 2–4), which involve multi-category response variables, are reported in Table 8 but are not displayed in Figure 2.
+
+## 5. Sensitivity Analysis Protocol
+
+Three sensitivity analyses were conducted (detailed in S2 Appendix):
+
+- **Sensitivity Analysis 1 (N = 286):** Exclusion of the second record of the probable duplicate pair (identical demographics and responses, timestamps 8 seconds apart; dataset rows 225–226). Results: percentages of the 23 closed single-response items (residence excluded) changed by at most 0.3 percentage points; the four inferential p-values were 0.006 (Fisher), 0.15, 0.36, and 0.37 (Monte Carlo, 10,000 simulations). Full statistical decision concordance with the primary analysis.
+
+- **Sensitivity Analysis 2 (N = 258):** Exclusion of all 29 eligible pilot-phase respondents. Results: percentages of the 23 closed single-response items changed by at most 2.9 percentage points; the four inferential p-values were 0.040, 0.21, 0.49, and 0.27. The conclusions of the four analyses are unchanged, but the healthcare-background association (Test 1) sits close to the 0.05 threshold in this analysis.
+
+- **Sensitivity Analysis 3 (N = 260):** Restriction of items that were asked of all participants (Q22, unconsulted-use frequency; and Q10, perceived effectiveness) to the 260 respondents who reported ever using medicinal plants. During the R1 revision, the same restriction was also applied, as a descriptive check, to Q23 (self-reported symptoms after use), which was likewise shown to all participants (reported in the manuscript Results and in S2 Appendix).
+
+Separately from these three sensitivity analyses, the effect of the Q17/Q18 routing problem was bounded by reclassifying the 64 respondents who answered 'No' to Q17 yet selected at least one named weight-loss product in Q18; under this maximal reclassification, weight-loss use would rise from 33.8% to 56.1% (95% CI 50.3–61.7). This is a bounding exercise, not a sensitivity analysis of the inferential tests.
+
+## 6. Reproducible Execution Environment
+
+All analytical computations were migrated from proprietary tools to an open-source Python environment. The complete analysis pipeline is executable via the deposited analysis scripts using the pinned packages (pandas, NumPy, and SciPy), together with the Python standard library; openpyxl and xlrd are additionally pinned only for reading Excel input files (.xlsx and legacy .xls), and the analyses of the deposited CSV file do not use them. Monte Carlo exact p-values were generated with Patefield's algorithm as implemented in `scipy.stats.random_table`: the primary analyses used 200,000 simulated tables with fixed seed 7, and a 10,000-simulation sensitivity (fixed seed 20260415) is reported in S2 Appendix to document convergence; both budgets produce reproducible numerical output. The final pinned environment (Python 3.13.5; pandas 2.2.3; NumPy 2.3.5; SciPy 1.17.0; openpyxl 3.1.5; xlrd 2.0.1) is specified in the deposited `requirements.txt` and documented in S3 Appendix.
+
+## 7. Version History
+
+- **V1 (Zenodo v2.0.1, 20 June 2026, DOI: https://doi.org/10.5281/zenodo.20777942; Zenodo v2.0.2, 21 June 2026, DOI: https://doi.org/10.5281/zenodo.20787161):** Initial two-page plan archived with the original submission. The SAP file is identical in both deposits (v2.0.2 added the Supporting Information archive and `requirements.txt`). It specified IBM SPSS Statistics 29 and four exploratory Pearson chi-square tests (p < 0.05); it did not specify Fisher's exact test, Monte Carlo simulation, multiplicity adjustment, multivariable modelling, or sensitivity analyses.
+
+- **v2.1.0 (1 November 2026; Zenodo v3, DOI: https://doi.org/10.5281/zenodo.23867488):** Plan archived with the peer-review deposit, after the inferential analyses had been run. It was the first version to document Yates' correction, Fisher's exact test, Monte Carlo p-values (10,000 simulations, seed 20260415), two sensitivity analyses, and the Python environment.
+
+- **v2.2.0 (1 December 2026, current version):** Aligned with the final R1 manuscript, the S2 Appendix, the deposited analysis scripts, and the pinned software environment; to be archived with Release v4.
+
+**Note on v2.1.0.** The labels "pre-specified" and "pre-planned", the heading "Primary Research Hypotheses", and the description of the exclusion of under-18 records as a "pre-planned exclusion rule" in v2.1.0 should not be read as preregistration or as prospective specification. The study was not preregistered, the plan was archived after the analyses had been run, and the 13 under-18 records were excluded after the ethics committee was notified (Section 3). For the pilot-exclusion sensitivity analysis, v2.1.0 reported a maximum descriptive shift of < 1.9%; the value recomputed with the deposited scripts is 2.9 percentage points (Section 5). In addition, v2.1.0 worded Hypothesis 1 as a positive association; all tests were two-sided and no direction was assumed for inference. The statement of "100% alignment" in v2.1.0 is superseded by this version.
+
+**Changes relative to V1.** The following were not specified in V1 and were added after the analyses had been run: Yates' correction, Fisher's exact test, and odds ratios for the 2 × 2 table; Monte Carlo exact p-values and Cramér's V for the larger tables; the eight-comparison Holm-adjusted family (Section 4); the three sensitivity analyses (Sensitivity Analyses 1 and 2 were first documented in v2.1.0; the Q23 descriptive check was added during the R1 revision); and the move from SPSS to Python (Section 6). The eligibility description in V1 ("Syrian adults") was replaced in the R1 manuscript by "Arabic-speaking adults recruited through Syrian online networks"; nationality was not recorded.
+
+The publicly archived versions are retained in the Zenodo record (concept DOI: https://doi.org/10.5281/zenodo.20777941).
