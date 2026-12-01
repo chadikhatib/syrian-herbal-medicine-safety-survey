@@ -1,4 +1,4 @@
-cff-version: 1.2.0	
+cff-version: 1.2.0
 message: "If you use this dataset, code, or materials, please cite both the associated PLOS ONE manuscript and this Zenodo repository."
 type: software
 title: "Syrian Herbal Medicine Safety & Digital Health Survey: Reproducibility Archive"
@@ -13,10 +13,10 @@ authors:
     given-names: "Nour"
   - family-names: "Zayat"
     given-names: "Yaman"
-repository-code: "https://github.com/chadikhatib/syrian-herbal-medicine-kap-survey-2026"
+repository-code: "https://github.com/chadikhatib/syrian-herbal-medicine-safety-survey"
 doi: "10.5281/zenodo.20777941"
-version: "v2.1.0"
-date-released: "2026-11-01"
+version: "v4.0.0"
+date-released: "2026-12-01"
 license: "MIT"
 keywords:
   - herbal medicine
