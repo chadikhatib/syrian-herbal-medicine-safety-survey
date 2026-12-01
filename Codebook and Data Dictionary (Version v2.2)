@@ -1,0 +1,64 @@
+Codebook and Data Dictionary (Version v2.2)
+Medicinal plant use, safety perceptions, and self-reported awareness of herb–drug interactions among Arabic-speaking adults recruited through Syrian online networks: an exploratory cross-sectional survey
+1. Dataset Overview & Archive Metadata
+Dataset Title	Medicinal plant use, safety perceptions, and self-reported awareness of herb–drug interactions among Arabic-speaking adults recruited through Syrian online networks
+Primary Dataset File	Anonymized Dataset N 287.csv
+Checksum (MD5)	9c84be0fa3c6dcb52fda65402269f1bf (byte-identical across all deposits since June 2026; raw data never modified)
+Repository DOI	10.5281/zenodo.20777941 (concept DOI, resolves to the latest version; current deposit: v4)
+Data Collection Window	13 April 2026 – 15 May 2026 (Asia/Damascus, UTC+3)
+Final Analytic Sample Size	N = 287 (raw N = 300; 13 excluded due to age < 18)
+Target Population	Arabic-speaking adults (≥18 years) recruited through Syrian online networks (non-probability convenience sample)
+Ethics Approval	The Biomedical Ethics Committee of the Syrian Herbs & Alternative Medicine Association (SHAMNA), Syria (Approval No. SHAMNA-26-04; 10 April 2026)
+Software Pipeline	Python 3.13.5 (pandas 2.2.3, NumPy 2.3.5, SciPy 1.17.0); pinned in requirements.txt; see S3 Appendix
+Document Version	v2.2 (1 December 2026)
+2. Questionnaire Variable Dictionary (Items Q1 to Q30)
+The dataset contains 31 primary columns (Timestamp + Q1–Q30) plus derived analytical variables (Section 3), which are computed by the analysis scripts at runtime and are not stored as columns in the deposited dataset. All closed-ended items required a response, with two exceptions: Q18 (optional, multiple-response item with instruction-based routing via Q17; answered by n=171 respondents: 95 of the 97 Q17-Yes and 76 Q17-No) and Q30 (optional free text; n=134 non-empty). Consequently, all closed-ended analytical variables except Q18 carry zero missing values across the 287 analytical observations.
+Col #	Variable Name	Survey Question (Arabic)	Type	Coding / Categories	Notes
+0	timestamp	طابع زمني	Datetime	YYYY-MM-DD HH:MM:SS (Asia/Damascus)	Submission timestamp; documents collection window; used to define the pilot-phase flag. Not a direct identifier.
+1	q01_gender	الجنس	Categorical	Female n=210 (73.2%) | Male n=77 (26.8%)	Primary demographic variable.
+2	q02_age_group	الفئة العمرية	Ordinal	18-25 (46.7%) | 26-35 (19.2%) | 36-50 (18.1%) | >50 years (16.0%)	Eligibility: adults ≥18; 13 under-18 responses excluded from raw N=300.
+3	q03_residence_raw	مكان الإقامة الحالي	String / Categorical	Inside Syria n=218 (76.0%); outside Syria n=69 (24.0%); Latakia Governorate n=178 (62.0%). 42 distinct raw strings (35 after whitespace normalization)	Geographical breakdown item; see derived variables.
+4	q04_education	أعلى مستوى تعليمي	Ordinal	Bachelor 52.3% | Secondary 25.1% | Postgraduate 16.7% | Less than secondary 5.9%	Educational attainment level (4 levels).
+5	q05_healthcare_bg	هل تعمل أو تدرس في مجال طبي أو صحي؟	Binary	No n=201 (70.0%) | Yes n=86 (30.0%)	Key subgroup exposure variable (Tests 1, 3, 4).
+6	q06_ever_used_herbs	هل سبق لك استخدام الأعشاب الطبية لعلاج أي حالة صحية؟	Categorical	Yes, sometimes 66.2% | Rarely 13.2% | Yes, regularly 11.1% | Never 9.4%	Ever-use (any) = 90.6%. NB: commas are part of option text; single-choice item.
+7	q07_first_choice	عندما تمرض، ما الخيار الذي تلجأ إليه أولاً؟	Multiple response	Pharmacy medicines 50.2% | Medicinal herbs 45.3% | Physician visit 33.1% | Herbs as sole option 28.2%	Health-seeking behavior; comma-separated.
+8	q08_info_seeking	هل تقرأ أو تسأل أو تبحث عن الأعشاب التي تريد استخدامها قبل الاستعمال؟	Ordinal	Always 44.3% | Sometimes 40.8% | Rarely 9.4% | Never 5.6%	Pre-use information-seeking behavior.
+9	q09_selection_factor	ما العامل الأهم عند اختيارك للأعشاب؟	Categorical	Trust in source 34.1% | Quality 23.0% | Popularity/experience 21.3% | Another person’s advice 20.6% | Price 1.0%	Primary source-selection criterion.
+10	q10_effectiveness	هل شعرت أن الأعشاب كانت فعالة في علاج حالتك؟	Categorical	Somewhat 65.2% | Yes, very 22.3% | Don’t know 10.1% | Not effective 2.4%	Self-reported therapeutic efficacy; asked of all participants.
+11	q11_herbs_known	أي من الأعشاب السورية الشائعة استخدمتها أو سمعت عنها؟	Multiple response	7 fixed options + free-text Other: Syrian thyme | Rosemary | Anise | Chamomile | Mint | Damask rose | Olive leaves	Common Syrian herbs familiarity; comma-separated; one binary indicator per fixed option.
+12	q12_interaction_awareness	هل تعلم أن الأعشاب قد تتداخل مع بعض الأدوية وتسبب مشاكل صحية؟	Binary	Yes n=188 (65.5%) | No n=99 (34.5%)	Primary safety outcome variable (Test 1).
+13	q13_natural_safe	برأيك، هل 'المنتج الطبيعي = آمن تماماً ولا يسبب أي أضرار'؟	Likert 5-point	Strongly agree 11.5% | Agree 34.1% | Neutral 30.7% | Disagree 19.5% | Strongly disagree 4.2%	Agree/Strongly agree = 45.6%; outcome of Test 2.
+14	q14_online_purchase	هل اشتريت أدوية عشبية أو خلطات عشبية عبر الإنترنت؟	Binary	No n=244 (85.0%) | Yes n=43 (15.0%)	E-commerce herbal purchase.
+15	q15_alias_names	هل تعتقد أن هناك أعشاب تباع بأسماء أخرى مختلفة عن اسمها الحقيقي؟	Categorical	Yes 38.7% | No 13.6% | Don’t know 47.7%	Awareness of herbal substitution / false naming.
+16	q16_adulteration_ground	هل تعتقد أن الأعشاب المطحونة قد تكون مغشوشة بإضافة مواد أخرى؟	Categorical	Strongly yes 19.5% | Yes 31.0% | Maybe 41.5% | No 1.4% | Don’t know 6.6%	Perception of raw (ground) herb adulteration.
+17	q17_slimming_use	هل سبق لك استخدام أعشاب طبية بغرض التنحيف أو إنقاص الوزن؟	Binary	No n=190 (66.2%) | Yes n=97 (33.8%)	Weight-loss herbal use screening; the ‘Yes’ option instructed respondents to go to Q18 (routing not technically enforced).
+18	q18_slimming_herbs	أي من هذه الأعشاب استخدمتها للتنحيف؟	Multiple response (OPTIONAL)	Answered by n=171 (95 of 97 Q17-Yes; 76 Q17-No). Summarized among Q17-Yes respondents who answered (n=95): Green tea 88 (92.6%) | Senna leaves (al-sanamaki) 17 (17.9%) | Senna fruits (al-ʿusharq) 11 (11.6%) | Green coffee 4 (4.2%); 4 selected both senna products	Fixed options per the published questionnaire (S1): السنامكي (Senna) | العشرق (Senna fruits) | الشاي الأخضر (Green tea) | القهوة الخضراء (Green coffee) | أعشاب بحرية (Seaweed products) | Other (free text).
+19	q19_adulteration_laxative	هل تعتقد أن هناك حالات غش بمواد دوائية في منتجات التنحيف؟	Categorical	Strongly yes 11.1% | Yes 26.1% | Maybe 39.4% | No 4.2% | Don’t know 19.2%	Awareness of chemical adulteration of slimming products.
+20	q20_adulteration_honey	هل تعتقد أن هناك حالات غش في الأعشاب وخلطات العسل المقوية باستخدام مركبات دوائية مقوية دون التصريح عنها؟	Categorical	Strongly yes 9.1% | Yes 30.3% | Maybe 41.1% | No 3.5% | Don’t know 16.0%	Awareness of adulterated potency tonics/honey mixtures.
+21	q21_organ_harm	هل تعتقد أن الإفراط في استخدام الأعشاب قد يسبب ضرراً للكبد أو الكلى؟	Categorical	Definitely yes 30.0% | Maybe 42.2% | No (because natural) 12.2% | Don’t know 15.7%	Organ-toxicity awareness (definitely/maybe = 72.1%).
+22	q22_no_consult_freq	كم مرة تستخدم الأعشاب الطبية دون استشارة طبيب أو صيدلاني؟	Ordinal	Always 20.9% | Often 24.4% | Sometimes 32.4% | Rarely 16.7% | Never 5.6%	Self-directed use frequency (5 levels); outcome of Test 3; asked of all participants.
+23	q23_side_effects	هل سبق أن شعرت بأي أعراض جانبية بعد استخدام أعشاب طبية؟	Multiple response	No symptoms n=204 (71.1%; includes one orthographic free-text variant) | Diarrhea 12.2% | Abdominal cramps or pain 11.5% | Nausea or vomiting 8.4% | Allergic reaction 4.2% | Rapid heartbeat 3.8% | Dizziness 3.5% | 6 distinct free-text Other entries retained verbatim	Self-reported symptom experiences; comma-separated.
+24	q24_safe_any_dose	هل تعتقد أن الأعشاب آمنة بأي جرعة وليس لها أي آثار جانبية؟	Categorical	No 49.8% | Maybe 26.5% | Yes 13.6% | Don’t know 10.1%	Dose-dependent safety awareness.
+25	q25_spices_harm	هل تعتقد أن هناك توابل وبهارات شائعة لها أضرار عند استخدامها بجرعات عالية؟	Categorical	Yes 66.6% | Maybe 20.9% | Don’t know 8.7% | No 3.8%	Culinary spice safety awareness.
+26	q26_cns_herbs	هل تعلم أو سمعت بوجود أعشاب طبية منشطة أو مهدئة للجهاز العصبي قد تسبب الإدمان أو الاعتماد عليها عند الاستخدام المطول؟	Categorical	Know it well 27.9% | Heard of it, no details 40.1% | Heard the term generally 9.1% | Never heard 23.0%	Habit-forming herbal awareness. NB: commas are part of option text; single-choice item.
+27	q27_dependence_belief	برأيك، هل يمكن لبعض الأعشاب المهدئة أو المنشطة أن تسبب اعتماداً نفسياً أو جسدياً؟	Categorical	Maybe with long-term use 47.7% | Yes, definitely 21.3% | Don’t know 16.7% | Don’t think so 14.3%	Perception of psychological/physical dependence potential.
+28	q28_misinfo_reasons	برأيك، ما السبب الرئيسي لانتشار الوصفات العشبية الخاطئة أو الخطرة على وسائل التواصل؟	Multiple response	Limited content oversight 66.9% | Desire for quick/cheap solutions 64.8% | Users’ lack of risk awareness 64.1% | Spread of incorrect folk heritage 60.3% | All of the above 43.6%	Perceived drivers of digital misinformation; comma-separated.
+29	q29_app_interest	إذا تم تطوير تطبيق ذكي مجاني باللغة العربية يعمل كمساعد منزلي يقدم معلومات عن الأعشاب، هل ستستخدمه؟	Categorical	Definitely yes 64.8% | Maybe 27.5% | Probably not 2.1% | No 5.6%	Stated willingness to use a hypothetical Arabic mHealth resource (definitely/maybe = 92.3%); outcome of Test 4.
+30	q30_comments	هل لديك أي اقتراحات أو ملاحظات إضافية؟	Free text	String (Arabic)	OPTIONAL; n=134 (46.7%) non-empty, 153 blank; descriptively summarized (S4 Appendix); no formal thematic analysis.
+3. Derived Analytical Variables
+Names are documentation labels; derived variables are computed by the scripts and are not stored in the deposited dataset. Derived-variable names carry the prefix d_.
+Derived Variable	Type	Definition / Recoding Rule	Analytical Purpose
+d_residence_syria	Binary	1 = Resides inside Syria (n=218, 76.0%); 0 = outside Syria (n=69, 24.0%)	Parsed from Q3 string entries
+d_residence_latakia	Binary	1 = Latakia Governorate resident (n=178, 62.0%); 0 = other residence	Identified within inside-Syria group
+d_herb_drug_aware_bin	Binary	1 = Aware (Q12 Yes, 65.5%); 0 = Unaware (34.5%)	Primary outcome in Test 1
+d_natural_safe_agree_bin	Binary	1 = Agree/Strongly agree (Q13, 45.6%); 0 = Neutral/Disagree (54.4%)	Safety belief endorsement in Test 2
+d_unconsulted_use_bin	Binary	1 = Always/Often/Sometimes (Q22, 77.7%); 0 = Rarely/Never (22.3%)	Self-directed use in Test 3
+d_app_interest_definite	Binary	1 = Definitely yes (Q29, 64.8%); 0 = Maybe/Probably not/No (35.2%)	Expressed willingness (definite) to use a hypothetical app — outcome in Test 4
+d_pilot_phase	Binary	pilot = submission timestamp < 2026-04-15 (n=29 of N=287; pilot total n=30, one excluded as under-18)	Excluded in Sensitivity Analysis 2 (N=258)
+d_duplicate_pair	Binary	Data rows 225–226 (1-based): identical demographics + responses; timestamps 8 s apart (2026-04-21 21:56:24.603 / 21:56:32.597)	Both retained in primary analysis; second record excluded in Sensitivity Analysis 1 (N=286)
+d_analysis_set	Categorical	primary_287 | dup_excl_286 | pilot_excl_258 | ever_users_260	Analytic sets used across the primary and sensitivity analyses (ever_users_260 = primary records with Q6 other than ‘never’, n=260)
+d_q07_herbs_any	Binary	1 = Medicinal herbs selected in Q7 (n=130, 45.3%); 0 = not selected	Descriptive summary of Q7 (multiple response)
+d_q07_pharmacy	Binary	1 = Pharmacy medicines selected in Q7 (n=144, 50.2%); 0 = not selected	Descriptive summary of Q7 (multiple response)
+d_q07_physician	Binary	1 = Physician visit selected in Q7 (n=95, 33.1%); 0 = not selected	Descriptive summary of Q7 (multiple response)
+d_q07_herbs_sole	Binary	1 = Medicinal herbs was the only option selected in Q7 (n=81, 28.2%); 0 = otherwise	Descriptive summary of Q7 (multiple response)
+
