@@ -23,7 +23,7 @@ This is release v4.0.0, the authoritative version for citation and reuse. The st
 | `INFORMED CONSENT FORM.pdf`, `CITATION.cff`, `LICENSE` | Consent form, citation metadata, licensing |
 | `archive/` | Note on superseded files (see `archive/README.md`) |
 
-The raw export (N = 300) and the pilot file are available in the Zenodo record.
+The pilot file is available in the Zenodo record (version v4). The raw export (N = 300) is retained in Zenodo version v3 (https://doi.org/10.5281/zenodo.23867488) and is not included in v4.
 
 ## Reproducibility Guide
 1. Clone or download the repository files.
@@ -37,3 +37,4 @@ Approved by the Biomedical Ethics Committee of the Syrian Herbs & Alternative Me
 
 ## License and Citation
 Source code: MIT License. Anonymized data and documentation: CC BY 4.0. Please cite the associated article and the Zenodo archive (see `CITATION.cff`).
+
